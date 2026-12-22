@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Do You Love Joel?</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff758c, #ffb199);
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 20px;
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #ff3366;
+            font-size: 27px;
+        }
+
+        p {
+            color: #555;
+        }
+
+        .buttons {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 13px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        #yes {
+            background: #28c76f;
+            color: white;
+            position: fixed;
+            z-index: 10;
+        }
+
+        #no {
+            background: #ff3366;
+            color: white;
+        }
+
+        #message {
+            display: none;
+            color: #ff3366;
+            font-size: 23px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Do you love Joel? ❤️</h1>
+
+        <p>Be honest Mellan... 🥺</p>
+
+        <div class="buttons">
+
+            <button id="yes">YES ❤️</button>
+
+            <button id="no">NO 😭</button>
+
+        </div>
+
+        <div id="message">
+            I knew it😭. U don't love me Mellan😭😭😭.
+        </div>
+
+    </div>
+
+    <script>
+
+        const yesButton = document.getElementById("yes");
+        const noButton = document.getElementById("no");
+        const message = document.getElementById("message");
+
+        function moveYesButton() {
+
+            const maxX = window.innerWidth - yesButton.offsetWidth;
+            const maxY = window.innerHeight - yesButton.offsetHeight;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            yesButton.style.left = randomX + "px";
+            yesButton.style.top = randomY + "px";
+        }
+
+        // Move YES when someone tries to touch it
+        yesButton.addEventListener("mouseenter", moveYesButton);
+
+        yesButton.addEventListener("touchstart", function(e) {
+            e.preventDefault();
+            moveYesButton();
+        });
+
+        // NO button reveals the message
+        noButton.addEventListener("click", function() {
+
+            message.style.display = "block";
+
+            noButton.style.display = "none";
+            yesButton.style.display = "none";
+
+        });
+
+        // Initial position
+        yesButton.style.left = "35%";
+        yesButton.style.top = "55%";
+
+    </script>
+
+</body>
+</html>
